@@ -35,4 +35,13 @@ checks on every push and pull request.
 
 ## Updating content
 
-Business details (WhatsApp number, hours, location, payment) live in `content/site.ts`.
+Everything on the site is edited in `content/site.ts`:
+
+- `business`: name, WhatsApp number (international format, no `+`), location, hours, payment
+- `gallery`: custom-work photos. Add the image to `public/images/gallery/`, import it at the top
+  of the file, and add an entry with a descriptive `alt` and its `category`
+- `products`: ready-made items for the shop (name, price in cedis, sizes, category, image,
+  `available`). While the list is empty, the shop shows an "Ask what's available" message
+- `testimonials` and `policies`: replace the placeholder entries before launch
+
+Original photos go in `assets-raw/`, which is not committed.
