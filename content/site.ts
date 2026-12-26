@@ -19,7 +19,7 @@ export const business = {
   city: "Kumasi",
   area: "Sokoban",
   country: "Ghana",
-  whatsapp: "233000000000",
+  whatsapp: "233543020869",
   hours: {
     days: "Monday – Friday",
     time: "7:00am – 5:30pm",

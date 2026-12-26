@@ -45,3 +45,17 @@ Everything on the site is edited in `content/site.ts`:
 - `testimonials` and `policies`: replace the placeholder entries before launch
 
 Original photos go in `assets-raw/`, which is not committed.
+
+## Style photo uploads
+
+Customers can attach up to 3 style photos to the custom order form. Photos are shrunk in the
+browser, uploaded to [Vercel Blob](https://vercel.com/docs/vercel-blob) through
+`app/api/style-upload`, and their links are added to the WhatsApp message. Uploads are limited to
+images under 8 MB and are deleted automatically after 60 days (see `lib/style-upload.ts`).
+
+Setup:
+
+1. In the Vercel project, open **Storage**, create a **Blob** store and connect it to this
+   project. This adds the `BLOB_READ_WRITE_TOKEN` environment variable.
+2. For local development, copy that token into `.env.local`:
+   `BLOB_READ_WRITE_TOKEN=...`
