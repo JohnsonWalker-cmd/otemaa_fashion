@@ -59,3 +59,6 @@ Setup:
    project. This adds the `BLOB_READ_WRITE_TOKEN` environment variable.
 2. For local development, copy that token into `.env.local`:
    `BLOB_READ_WRITE_TOKEN=...`
+3. In **Firewall**, add a rate-limit rule so the public upload route can't be abused: request
+   path equals `/api/style-upload`, fixed window of 600 seconds, 20 requests, keyed by IP and JA4
+   digest, action **Too Many Requests (429)**.
