@@ -51,7 +51,7 @@ Original photos go in `assets-raw/`, which is not committed.
 Customers can attach up to 3 style photos to the custom order form. Photos are shrunk in the
 browser, uploaded to [Vercel Blob](https://vercel.com/docs/vercel-blob) through
 `app/api/style-upload`, and their links are added to the WhatsApp message. Uploads are limited to
-images under 8 MB and are deleted automatically after 60 days (see `lib/style-upload.ts`).
+images under 3 MB and are deleted automatically after 60 days (see `lib/style-upload.ts`).
 
 Setup:
 

@@ -1,7 +1,7 @@
 export const styleUpload = {
   folder: "styles/",
   allowedTypes: ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"],
-  maxBytes: 8 * 1024 * 1024,
+  maxBytes: 3 * 1024 * 1024,
   maxPhotos: 3,
   keepForDays: 60,
   endpoint: "/api/style-upload",
