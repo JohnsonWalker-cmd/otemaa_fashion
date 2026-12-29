@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ChatIcon } from "@/components/icons";
+import { StylePhotoPicker, type StylePhoto } from "@/components/StylePhotoPicker";
 import { categories } from "@/content/site";
 import { quoteMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -11,9 +12,13 @@ const labelClass = "block font-semibold text-navy-900";
 
 export function QuoteForm() {
   const [sent, setSent] = useState(false);
+  const [photos, setPhotos] = useState<StylePhoto[]>([]);
+  const uploading = photos.some((photo) => photo.status === "uploading");
+  const photoUrls = photos.flatMap((photo) => (photo.url ? [photo.url] : []));
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (uploading) return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
 
@@ -28,6 +33,7 @@ export function QuoteForm() {
         rush: data.get("rush") === "on",
         ownFabric: value("ownFabric"),
         notes: value("notes"),
+        photoUrls,
       }),
     );
 
@@ -161,6 +167,8 @@ export function QuoteForm() {
         />
       </div>
 
+      <StylePhotoPicker photos={photos} setPhotos={setPhotos} />
+
       <div className="flex items-start gap-3">
         <input
           id="agree"
@@ -183,19 +191,21 @@ export function QuoteForm() {
 
       <button
         type="submit"
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 text-lg font-semibold text-cream transition-colors hover:bg-navy-800"
+        disabled={uploading}
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 text-lg font-semibold text-cream transition-colors hover:bg-navy-800 disabled:cursor-wait disabled:opacity-60"
       >
         <ChatIcon className="size-5" />
-        Send request on WhatsApp
+        {uploading ? "Uploading photos…" : "Send request on WhatsApp"}
       </button>
 
       <p className="text-sm text-ink/75">
-        WhatsApp will open with your details filled in. Attach a picture of the style you want
-        before you press send.
+        {photoUrls.length > 0
+          ? "WhatsApp will open with your details and photo links filled in. Just press send."
+          : "WhatsApp will open with your details filled in. You can attach a style picture in the chat before you press send."}
       </p>
 
       <p role="status" className="font-semibold text-green-800">
-        {sent ? "WhatsApp should now be open. Don't forget to attach your style picture." : ""}
+        {sent && "WhatsApp should now be open. Press send to share your request."}
       </p>
     </form>
   );

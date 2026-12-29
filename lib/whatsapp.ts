@@ -1,6 +1,8 @@
 import { business, type Product } from "@/content/site";
 
-export function whatsappLink(message: string = `Hi! I found ${business.name} on your website.`) {
+export function whatsappLink(
+  message: string = `Hello ${business.name}, I'd like to make an enquiry.`,
+) {
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
@@ -26,6 +28,7 @@ export type QuoteRequest = {
   rush: boolean;
   ownFabric: string;
   notes: string;
+  photoUrls: string[];
 };
 
 export function quoteMessage(quote: QuoteRequest) {
@@ -41,6 +44,11 @@ export function quoteMessage(quote: QuoteRequest) {
   lines.push(`Needed by: ${quote.neededBy}${quote.rush ? " (URGENT – rush order)" : ""}`);
   lines.push(`Own fabric: ${quote.ownFabric}`);
   if (quote.notes) lines.push(`Notes: ${quote.notes}`);
-  lines.push("", "I'll send a picture of the style I want in this chat.");
+  lines.push("");
+  if (quote.photoUrls.length > 0) {
+    lines.push(quote.photoUrls.length === 1 ? "Style photo:" : "Style photos:", ...quote.photoUrls);
+  } else {
+    lines.push("I'll send a picture of the style I want in this chat.");
+  }
   return lines.join("\n");
 }
